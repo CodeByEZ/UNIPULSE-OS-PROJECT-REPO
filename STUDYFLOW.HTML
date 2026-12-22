@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniPulse OS — CS Academic & Exam Readiness Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F5F8;
+      --surface: #FFFFFF;
+      --surface-2: #F1F3F7;
+      --ink: #111827;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --accent: #4F46E5;
+      --accent-2: #7C3AED;
+      --accent-soft: #EEF2FF;
+      --teal: #0F766E;
+      --teal-soft: #CCFBF1;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 16px 36px rgba(79, 70, 229, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --line: #263244;
+      --accent: #818CF8;
+      --accent-2: #A78BFA;
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 18px 40px rgba(99, 102, 241, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(79, 70, 229, 0.09), transparent 34%),
+        radial-gradient(circle at 92% 10%, rgba(15, 118, 110, 0.08), transparent 30%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 1.5rem 1rem 4rem;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app { max-width: 1140px; margin: 0 auto; }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 48%, #4F46E5 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 1.75rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 20px 44px rgba(49, 46, 129, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -70px;
+      top: -90px;
+      background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.95rem;
+      margin-top: 0.35rem;
+      max-width: 520px;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.8rem;
+      z-index: 1;
+    }
+
+    .theme-btn {
+      width: auto;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(105px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      padding: 0.65rem 0.95rem;
+      backdrop-filter: blur(10px);
+      min-width: 108px;
+    }
+
+    .kpi strong { font-size: 1.35rem; display: block; line-height: 1.15; }
+    .kpi span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.82; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tab-btn {
+      width: auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.62rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+    }
+
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    input, select, textarea, button {
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 0.65rem 0.82rem;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.96; }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      border-color: transparent;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { border-color: var(--line); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.42rem 0.72rem;
+      width: auto;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .btn-danger:hover { border-color: var(--danger); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .toolbar-left select, .toolbar-left input { width: auto; min-width: 175px; }
+
+    /* Task Cards */
+    .cards { display: grid; gap: 0.85rem; }
+
+    .item-card {
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: 15px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+      background: var(--surface-2);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .item-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .item-card.status-urgent { border-left-color: var(--danger); }
+    .item-card.status-warn { border-left-color: var(--warn); }
+    .item-card.status-ok { border-left-color: var(--teal); }
+    .item-card.done { opacity: 0.65; border-left-color: var(--teal); }
+    .item-card.done h3 { text-decoration: line-through; }
+
+    .item-title-row { display: flex; align-items: center; gap: 0.65rem; }
+    .item-title-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .item-title-row h3 { font-size: 1.02rem; font-weight: 700; }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: 0.45rem; }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .pill-sub { background: var(--accent-soft); color: var(--accent); }
+    .pill-type { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    .pill-ok { background: var(--teal-soft); color: var(--teal); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-urgent { background: var(--danger-soft); color: var(--danger); }
+
+    /* Weekly Planner */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .day-col {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 0.95rem;
+      background: var(--surface-2);
+    }
+
+    .day-col h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .day-hours {
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .slot {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.84rem;
+      transition: transform 0.15s ease;
+    }
+
+    .slot:hover { transform: translateY(-1px); }
+    .slot strong { display: block; color: var(--accent); font-size: 0.74rem; margin-bottom: 0.15rem; }
+
+    /* Exam Cards */
+    .exam-box {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 1.1rem;
+      background: var(--surface-2);
+      margin-bottom: 0.9rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .exam-box:hover { box-shadow: var(--shadow-hover); }
+
+    .bar-track {
+      height: 10px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.65rem;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .topic-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+
+    .topic-chip {
+      width: auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-size: 0.77rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .topic-chip:hover { border-color: var(--accent); }
+    .topic-chip.done {
+      background: var(--teal-soft);
+      border-color: transparent;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      background: var(--surface-2);
+    }
+
+    .hidden { display: none; }
+    .err { color: var(--danger); font-size: 0.82rem; margin-top: 0.5rem; min-height: 1.1em; font-weight: 500; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background: #111827;
+      color: #fff;
+      padding: 0.75rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero { align-items: flex-start; }
+      .hero-right { align-items: flex-start; width: 100%; }
+      .kpis { width: 100%; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .span-2, .span-3 { grid-column: span 2; }
+    }
+
+    @media (max-width: 540px) {
+      .kpis { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .span-2, .span-3 { grid-column: span 1; }
+      .toolbar-left select, .toolbar-left input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <div class="hero-top-row">
+          <span class="badge-live">CS Academic Command Center</span>
+        </div>
+        <h1>UniPulse OS</h1>
+        <p>Assignment countdowns, smart weekly planning, and Quiz / Midterm / Final readiness in one clean workspace.</p>
+      </div>
+      <div class="hero-right">
+        <button id="themeToggle" class="theme-btn" type="button">Switch to Dark Mode</button>
+        <div class="kpis">
+          <div class="kpi"><strong id="kpiDueSoon">0</strong><span>Due &le; 3 Days</span></div>
+          <div class="kpi"><strong id="kpiPending">0</strong><span>Open Tasks</span></div>
+          <div class="kpi"><strong id="kpiReadiness">0%</strong><span>Exam Ready</span></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Workspace sections">
+      <button class="tab-btn active" data-tab="tasks">Assignments & Weekly Tasks</button>
+      <button class="tab-btn" data-tab="planner">Auto Weekly Plan</button>
+      <button class="tab-btn" data-tab="exams">Quizzes, Mids & Finals</button>
+    </nav>
+
+    <section class="panel" aria-label="Add academic item">
+      <div class="panel-title">
+        <span>Add New Coursework or Exam</span>
+      </div>
+      <form id="entryForm" class="form-grid" novalidate>
+        <div class="span-2">
+          <label for="titleInput">Task / Assignment / Exam Title</label>
+          <input id="titleInput" type="text" placeholder="e.g., Auth Screen & API Integration" />
+        </div>
+        <div>
+          <label for="subjectSelect">Subject</label>
+          <select id="subjectSelect">
+            <option value="App Development">App Development</option>
+            <option value="Information Security">Information Security</option>
+            <option value="Operating Systems">Operating Systems</option>
+            <option value="Analysis of Algorithms">Analysis of Algorithms</option>
+            <option value="Web Engineering">Web Engineering</option>
+            <option value="Database Systems">Database Systems</option>
+          </select>
+        </div>
+        <div>
+          <label for="typeSelect">Category</label>
+          <select id="typeSelect">
+            <option value="Assignment">Assignment</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Midterm">Midterm</option>
+            <option value="Final">Final</option>
+            <option value="Lab">Lab</option>
+          </select>
+        </div>
+        <div>
+          <label for="dueInput">Deadline / Exam Date</label>
+          <input id="dueInput" type="date" />
+        </div>
+        <div>
+          <label for="hoursInput">Est. Hours</label>
+          <input id="hoursInput" type="number" min="1" max="40" value="3" />
+        </div>
+        <div class="span-3">
+          <label for="topicsInput">Topics / Syllabus Checkpoints (comma-separated)</label>
+          <input id="topicsInput" type="text" placeholder="e.g., CIA Triad, Hashing, JWT, Threat Modeling" />
+        </div>
+        <div class="span-2" style="display:flex; align-items:flex-end;">
+          <button type="submit" class="btn-primary">+ Add to Academic Hub</button>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="button" id="resetDemoBtn" class="btn-ghost">Reset Data</button>
+        </div>
+      </form>
+      <div id="formErr" class="err" role="alert"></div>
+    </section>
+
+    <section id="tab-tasks" class="panel">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <select id="filterSubject" aria-label="Filter by subject">
+            <option value="ALL">All Subjects</option>
+            <option value="App Development">App Development</option>
+            <option value="Information Security">Information Security</option>
+            <option value="Operating Systems">Operating Systems</option>
+            <option value="Analysis of Algorithms">Analysis of Algorithms</option>
+            <option value="Web Engineering">Web Engineering</option>
+            <option value="Database Systems">Database Systems</option>
+          </select>
+          <select id="filterType" aria-label="Filter by category">
+            <option value="ALL">All Types</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Midterm">Midterm</option>
+            <option value="Final">Final</option>
+            <option value="Lab">Lab</option>
+          </select>
+          <input id="searchBox" type="search" placeholder="Search tasks or topics..." />
+        </div>
+        <button id="exportJsonBtn" class="btn-ghost" style="width:auto;">Export JSON Backup</button>
+      </div>
+      <div id="taskCards" class="cards"></div>
+    </section>
+
+    <section id="tab-planner" class="panel hidden">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:1.12rem;">Smart Weekly Study Distribution</h2>
+          <p style="color:var(--muted); font-size:0.88rem;">Prioritizes urgent deadlines and pending topics across Monday to Sunday.</p>
+        </div>
+        <select id="dailyHoursSelect" style="width:auto;">
+          <option value="2">2 hrs / day</option>
+          <option value="3" selected>3 hrs / day</option>
+          <option value="4">4 hrs / day</option>
+          <option value="5">5 hrs / day</option>
+        </select>
+      </div>
+      <div id="weekGrid" class="week-grid"></div>
+    </section>
+
+    <section id="tab-exams" class="panel hidden">
+      <div class="toolbar">
+        <div class="toolbar-left" id="examSubTabs">
+          <button class="tab-btn active" data-exam="ALL">All Exams</button>
+          <button class="tab-btn" data-exam="Quiz">Quizzes</button>
+          <button class="tab-btn" data-exam="Midterm">Mids</button>
+          <button class="tab-btn" data-exam="Final">Finals</button>
+        </div>
+      </div>
+      <div id="examCards"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const KEY = "unipulse_cs_v2";
+    const THEME_KEY = "unipulse_theme";
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+    function isoPlus(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    const DEFAULT_ITEMS = [
+      {
+        id: 1,
+        title: "React Native Auth & API Assignment",
+        subject: "App Development",
+        type: "Assignment",
+        due: isoPlus(2),
+        hours: 4,
+        done: false,
+        topics: ["Login Validation", "State Handling", "Error States"]
+      },
+      {
+        id: 2,
+        title: "Threat Modeling & Crypto Quiz",
+        subject: "Information Security",
+        type: "Quiz",
+        due: isoPlus(4),
+        hours: 3,
+        done: false,
+        topics: ["CIA Triad", "STRIDE", "TLS Handshake", "Hashing"]
+      },
+      {
+        id: 3,
+        title: "CPU Scheduling & Deadlocks Midterm",
+        subject: "Operating Systems",
+        type: "Midterm",
+        due: isoPlus(7),
+        hours: 6,
+        done: false,
+        topics: ["FCFS/SJF/RR", "Semaphores", "Banker's Algorithm", "Paging"]
+      },
+      {
+        id: 4,
+        title: "Recurrence & Graph Algorithms Final",
+        subject: "Analysis of Algorithms",
+        type: "Final",
+        due: isoPlus(12),
+        hours: 8,
+        done: false,
+        topics: ["Master Theorem", "DP Knapsack", "Dijkstra", "NP-Completeness"]
+      },
+      {
+        id: 5,
+        title: "Responsive Portfolio Case Studies",
+        subject: "Web Engineering",
+        type: "Lab",
+        due: isoPlus(1),
+        hours: 2,
+        done: false,
+        topics: ["Semantic HTML", "Grid Layout", "Form Validation"]
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    function normalizeTopics(raw) {
+      return (raw || []).map(t => typeof t === "string" ? { name: t, done: false } : t);
+    }
+
+    let items = (JSON.parse(localStorage.getItem(KEY)) || structuredClone(DEFAULT_ITEMS))
+      .map(i => ({ ...i, topics: normalizeTopics(i.topics) }));
+    let activeExamFilter = "ALL";
+    let toastTimer;
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      $("themeToggle").textContent = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(items));
+    }
+
+    function daysLeft(dateStr) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + "T00:00:00");
+      return Math.round((target - today) / 86400000);
+    }
+
+    function statusClass(d, done) {
+      if (done) return "done";
+      if (d <= 0) return "status-urgent";
+      if (d <= 3) return "status-warn";
+      return "status-ok";
+    }
+
+    function countdownPill(d) {
+      if (d < 0) return `<span class="pill pill-urgent">Overdue by ${Math.abs(d)}d</span>`;
+      if (d === 0) return `<span class="pill pill-urgent">Due Today</span>`;
+      if (d <= 3) return `<span class="pill pill-warn">${d}d left</span>`;
+      return `<span class="pill pill-ok">${d}d left</span>`;
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function updateKPIs() {
+      const open = items.filter(i => !i.done);
+      const dueSoon = open.filter(i => daysLeft(i.due) <= 3).length;
+      const allTopics = items.flatMap(i => i.topics || []);
+      const doneTopics = allTopics.filter(t => t.done).length;
+      const readiness = allTopics.length ? Math.round((doneTopics / allTopics.length) * 100) : 0;
+
+      $("kpiDueSoon").textContent = dueSoon;
+      $("kpiPending").textContent = open.length;
+      $("kpiReadiness").textContent = readiness + "%";
+    }
+
+    function renderTasks() {
+      const sub = $("filterSubject").value;
+      const type = $("filterType").value;
+      const q = $("searchBox").value.trim().toLowerCase();
+
+      const filtered = items
+        .filter(i => sub === "ALL" || i.subject === sub)
+        .filter(i => type === "ALL" || i.type === type)
+        .filter(i => {
+          if (!q) return true;
+          const topicHit = i.topics.some(t => t.name.toLowerCase().includes(q));
+          return i.title.toLowerCase().includes(q) || i.subject.toLowerCase().includes(q) || topicHit;
+        })
+        .sort((a, b) => Number(a.done) - Number(b.done) || daysLeft(a.due) - daysLeft(b.due));
+
+      if (!filtered.length) {
+        $("taskCards").innerHTML = `<div class="empty-state">No matching assignments or exams found. Try clearing your filters.</div>`;
+        return;
+      }
+
+      $("taskCards").innerHTML = filtered.map(i => {
+        const d = daysLeft(i.due);
+        return `
+          <article class="item-card ${statusClass(d, i.done)}">
+            <div>
+              <div class="item-title-row">
+                <input type="checkbox" data-toggle="${i.id}" ${i.done ? "checked" : ""} aria-label="Mark ${esc(i.title)} complete" />
+                <h3>${esc(i.title)}</h3>
+              </div>
+              <div class="meta">
+                <span class="pill pill-sub">${esc(i.subject)}</span>
+                <span class="pill pill-type">${esc(i.type)}</span>
+                ${i.done ? `<span class="pill pill-ok">Completed</span>` : countdownPill(d)}
+                <span class="pill pill-type">${i.hours}h est.</span>
+              </div>
+              <div class="topic-list">
+                ${i.topics.map((t, idx) => `
+                  <button type="button" class="topic-chip ${t.done ? "done" : ""}" data-topic="${i.id}:${idx}">
+                    ${t.done ? "✓ " : ""}${esc(t.name)}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+            <button type="button" class="btn-danger" data-del="${i.id}">Delete</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPlanner() {
+      const dailyCap = Number($("dailyHoursSelect").value);
+      const queue = items
+        .filter(i => !i.done)
+        .sort((a, b) => daysLeft(a.due) - daysLeft(b.due))
+        .map(i => ({ ...i, rem: i.hours }));
+
+      const buckets = DAYS.map(day => ({ day, slots: [], used: 0 }));
+
+      for (const b of buckets) {
+        for (const q of queue) {
+          if (b.used >= dailyCap) break;
+          if (q.rem <= 0) continue;
+          const alloc = Math.min(2, dailyCap - b.used, q.rem);
+          const nextTopic = q.topics.find(t => !t.done);
+          b.slots.push({
+            subject: q.subject,
+            title: q.title,
+            alloc,
+            focus: nextTopic ? `Focus: ${nextTopic.name}` : `Review ${q.type}`
+          });
+          b.used += alloc;
+          q.rem -= alloc;
+        }
+      }
+
+      $("weekGrid").innerHTML = buckets.map(b => `
+        <div class="day-col">
+          <h4><span>${b.day}</span><span class="day-hours">${b.used}/${dailyCap}h</span></h4>
+          ${b.slots.length ? b.slots.map(s => `
+            <div class="slot">
+              <strong>${esc(s.subject)} • ${s.alloc}h</strong>
+              <div>${esc(s.title)}</div>
+              <small style="color:var(--muted);">${esc(s.focus)}</small>
+            </div>
+          `).join("") : `<div class="slot" style="color:var(--muted);">Buffer / Light revision day</div>`}
+        </div>
+      `).join("");
+    }
+
+    function renderExams() {
+      const examTypes = ["Quiz", "Midterm", "Final"];
+      const list = items
+        .filter(i => examTypes.includes(i.type))
+        .filter(i => activeExamFilter === "ALL" || i.type === activeExamFilter)
+        .sort((a, b) => daysLeft(a.due) - daysLeft(b.due));
+
+      if (!list.length) {
+        $("examCards").innerHTML = `<div class="empty-state">No exams in this category yet. Add a Quiz, Midterm, or Final above.</div>`;
+        return;
+      }
+
+      $("examCards").innerHTML = list.map(e => {
+        const total = e.topics.length || 1;
+        const done = e.topics.filter(t => t.done).length;
+        const pct = Math.round((done / total) * 100);
+        const d = daysLeft(e.due);
+        const strategy = d <= 2 ? "Past papers + formula/concept sheet"
+          : d <= 6 ? "Active recall + timed practice"
+          : "Concept notes + syllabus checklist";
+
+        return `
+          <div class="exam-box">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <strong style="font-size:1.02rem;">${esc(e.title)}</strong>
+                <div class="meta">
+                  <span class="pill pill-sub">${esc(e.subject)}</span>
+                  <span class="pill pill-type">${esc(e.type)}</span>
+                  ${countdownPill(d)}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <strong style="font-size:1.05rem; color:var(--accent);">${pct}% Ready</strong>
+                <div style="font-size:0.78rem; color:var(--muted);">${strategy}</div>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <div class="topic-list">
+              ${e.topics.map((t, idx) => `
+                <button type="button" class="topic-chip ${t.done ? "done" : ""}" data-topic="${e.id}:${idx}">
+                  ${t.done ? "✓ " : ""}${esc(t.name)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      save();
+      updateKPIs();
+      renderTasks();
+      renderPlanner();
+      renderExams();
+    }
+
+    $("themeToggle").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    $("entryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = $("titleInput").value.trim();
+      const due = $("dueInput").value;
+      if (!title || !due) {
+        $("formErr").textContent = "Please enter both a title and a deadline/exam date.";
+        return;
+      }
+      $("formErr").textContent = "";
+
+      const rawTopics = $("topicsInput").value.split(",").map(s => s.trim()).filter(Boolean);
+      items.unshift({
+        id: Date.now(),
+        title,
+        subject: $("subjectSelect").value,
+        type: $("typeSelect").value,
+        due,
+        hours: Math.max(1, Number($("hoursInput").value) || 2),
+        done: false,
+        topics: (rawTopics.length ? rawTopics : ["Core Concepts", "Practice Set"]).map(name => ({ name, done: false }))
+      });
+
+      $("titleInput").value = "";
+      $("topicsInput").value = "";
+      renderAll();
+      showToast("Added to UniPulse OS");
+    });
+
+    document.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-tab]");
+      if (tab) {
+        document.querySelectorAll(".nav-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        tab.classList.add("active");
+        const key = tab.dataset.tab;
+        $("tab-tasks").classList.toggle("hidden", key !== "tasks");
+        $("tab-planner").classList.toggle("hidden", key !== "planner");
+        $("tab-exams").classList.toggle("hidden", key !== "exams");
+      }
+
+      const examTab = e.target.closest("[data-exam]");
+      if (examTab) {
+        document.querySelectorAll("#examSubTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        examTab.classList.add("active");
+        activeExamFilter = examTab.dataset.exam;
+        renderExams();
+      }
+
+      const delId = e.target.dataset.del;
+      if (delId) {
+        items = items.filter(i => String(i.id) !== delId);
+        renderAll();
+        showToast("Item removed");
+      }
+
+      const topicKey = e.target.dataset.topic;
+      if (topicKey) {
+        const [id, idx] = topicKey.split(":");
+        const target = items.find(i => String(i.id) === id);
+        if (target && target.topics[idx]) {
+          target.topics[idx].done = !target.topics[idx].done;
+          renderAll();
+        }
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      const toggleId = e.target.dataset.toggle;
+      if (toggleId) {
+        const target = items.find(i => String(i.id) === toggleId);
+        if (target) {
+          target.done = e.target.checked;
+          renderAll();
+          showToast(target.done ? "Marked complete" : "Moved back to open");
+        }
+      }
+    });
+
+    ["filterSubject", "filterType", "searchBox"].forEach(id => $(id).addEventListener("input", renderTasks));
+    $("dailyHoursSelect").addEventListener("change", renderPlanner);
+
+    $("resetDemoBtn").addEventListener("click", () => {
+      items = structuredClone(DEFAULT_ITEMS).map(i => ({ ...i, topics: normalizeTopics(i.topics) }));
+      renderAll();
+      showToast("Sample data restored");
+    });
+
+    $("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "unipulse-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup exported");
+    });
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    $("dueInput").value = isoPlus(5);
+    renderAll();
+  </script>
+</body>
+</html>
